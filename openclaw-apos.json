@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.2.21-2",
+    "lastTouchedAt": "2026-02-23T09:00:00.000Z"
+  },
+  "env": {
+    "TELEGRAM_BOT_TOKEN": "${TELEGRAM_BOT_TOKEN}",
+    "ALIBABA_API_KEY": "${ALIBABA_API_KEY}"
+  },
+  "gateway": {
+    "mode": "local",
+    "bind": "loopback",
+    "port": 19002
+  },
+  "channels": {
+    "telegram": {
+      "default": {
+        "enabled": true,
+        "token": "${TELEGRAM_BOT_TOKEN}"
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "agent": "apos",
+      "workspace": "/home/medy/Documents/apos-agent"
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "alibaba": {
+        "baseUrl": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+        "apiKey": "${ALIBABA_API_KEY}",
+        "api": "openai-completions"
+      }
+    }
+  }
+}

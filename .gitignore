@@ -1,0 +1,57 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.credentials*
+credentials*.md
+memory/credentials-secure.md
+memory/
+
+# Model weights & training artifacts
+models/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.npy
+*.npz
+*.zip
+
+# Image / media datasets
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.mp4
+*.mov
+*.wav
+*.mp3
+assets/
+content/
+filtered_selection/
+final_ranked_images/
+final_hybrid_selected/
+ml_selected_final/
+ml_selected_v2/
+advanced_ml_top70/
+advanced_ml_selected/
+neural_selected_v3/
+lora_training_data/
+audit_samples/
+main avatar/
+avatar 2/
+
+# Runtime state / logs
+logs/
+.openclaw/
+*.log
+
+# Python / env artifacts
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/

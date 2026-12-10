@@ -1,0 +1,23 @@
+[Unit]
+Description=Apos Agent - Standalone OpenClaw Instance
+After=network.target postgresql.service redis.service
+
+[Service]
+Type=simple
+User=medy
+Group=medy
+WorkingDirectory=/home/medy/Documents/apos-agent
+Environment="PATH=/home/linuxbrew/.linuxbrew/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+ExecStart=/home/linuxbrew/.linuxbrew/bin/openclaw run --agent apos --channel telegram
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=apos-agent
+
+# Resource limits
+MemoryMax=2G
+CPUQuota=50%
+
+[Install]
+WantedBy=multi-user.target
